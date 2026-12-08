@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f38">
+  <meta name="description" content="Vietnam group trip planner, 16–26 December 2026.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="🇻🇳 Vietnam '26 · Group Trip">
+  <meta property="og:description" content="Itinerary, flights, stays, maps, money & checklist · 16–26 Dec 2026">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Vietnam '26 · Group Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top"><span class="eyebrow">GROUP TRIP PLANNER</span><span class="date-pill">16—26 DEC 2026</span></div>
+      <div class="hero-copy">
+        <div class="flag">🇻🇳</div>
+        <h1>Vietnam,<br><em>here we come.</em></h1>
+        <p>One trip. Five travellers. Everything in one place.</p>
+      </div>
+      <div class="hero-stats">
+        <div><strong>11</strong><span>days</span></div>
+        <i></i><div><strong>5</strong><span>travellers</span></div>
+        <i></i><div><strong>4</strong><span>stops</span></div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="itinerary"><span>▤</span> Itinerary</button>
+      <button class="tab" data-tab="flights"><span>✈</span> Flights</button>
+      <button class="tab" data-tab="stays"><span>⌂</span> Stays</button>
+      <button class="tab" data-tab="map"><span>⌖</span> Explore</button>
+      <button class="tab" data-tab="money"><span>₹</span> Money</button>
+      <button class="tab" data-tab="checklist"><span>✓</span> Checklist</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="itinerary">
+        <div class="section-heading"><div><span class="kicker">THE ROUTE</span><h2>Your day-by-day plan</h2></div><span class="subtle">Tap a day to expand</span></div>
+        <div class="notice notice-amber"><strong>🚨 Open items · do now</strong><p><b>e-Visa</b> for all 5 on evisa.gov.vn (entry port: Tân Sơn Nhất / SGN) · <b>Sa Pa buses</b> 22 &amp; 24 Dec · <b>25 Dec night</b>: extend Tung Trang Hotel · travel insurance. Tick them off in the Checklist tab.</p></div>
+        <div class="route-strip"><span>Bengaluru</span><b>→</b><span>Phú Quốc</span><b>→</b><span>Đà Nẵng</span><b>→</b><span>Hanoi</span><b>→</b><span>Sa Pa</span><b>→</b><span>Home</span></div>
+        <div id="day-list"></div>
+      </section>
+
+      <section class="view" id="flights">
+        <div class="section-heading"><div><span class="kicker">CONFIRMED BOOKINGS</span><h2>Flight details</h2></div><span class="count-pill">6 sectors</span></div>
+        <div class="notice notice-amber"><strong>Connection alert · Ho Chi Minh City</strong><p>On 17 Dec, arrive at SGN Terminal 2 and depart from Terminal 1 at 09:30. Checked baggage is <b>not</b> through-checked. Collect it at T2, walk 5–10 min to T1 and be at the VietJet counter by <b>08:00</b>.</p></div>
+        <div id="flight-list"></div>
+        <div class="notice notice-blue"><strong>Baggage shown on itinerary</strong><p><b>Pack to 20 kg.</b> VietJet sectors: 20 kg checked baggage per person (domestic sectors also show 7 kg cabin total). Air India: 25 kg checked + 7 kg cabin + 3 kg personal item per person. Reconfirm with the airlines.</p></div>
+        <div class="notice notice-amber"><strong>Delhi connection · 26 Dec</strong><p>9h 30m layover. Both legs are on one booking, so ask at Hanoi check-in if bags are tagged to BLR. Either way, collect them at Delhi customs and re-drop at the domestic transfer counter.</p></div>
+      </section>
+
+      <section class="view" id="stays">
+        <div class="section-heading"><div><span class="kicker">WHERE YOU’LL SLEEP</span><h2>Accommodation</h2></div><span class="subtle">5 travellers</span></div>
+        <div class="notice notice-blue"><strong>Đà Nẵng stay details updated</strong><p>Mường Thanh Luxury Sông Hàn · 19 Dec check-in to 21 Dec check-out. Your 07:55 flight on 21 Dec means an early checkout and airport transfer.</p></div>
+        <div id="stay-list"></div>
+      </section>
+
+      <section class="view" id="map">
+        <div class="section-heading"><div><span class="kicker">PLACES & DIRECTIONS</span><h2>Explore the route</h2></div></div>
+        <div class="map-intro"><span class="map-dot"></span><p>Open any location directly in Google Maps. Search pins are provided where the exact hotel address was not in the source workbook.</p></div>
+        <div id="place-list" class="place-grid"></div>
+      </section>
+
+      <section class="view" id="money">
+        <div class="section-heading"><div><span class="kicker">SPENDING & CONVERSION</span><h2>Money tools</h2></div><span class="subtle">INR ⇄ VND</span></div>
+        <div class="converter-card">
+          <div class="converter-head"><div><span class="kicker">CURRENCY CONVERTER</span><h3>Know what you’re spending</h3></div><span class="live-chip" id="rate-status">Loading rate…</span></div>
+          <div class="currency-field"><label for="inr-amount">Indian Rupee <b>INR</b></label><div><span>₹</span><input id="inr-amount" type="number" min="0" step="any" value="1000" inputmode="decimal"></div></div>
+          <div class="swap-line"><span id="rate-line">1 INR = approx. 280.61 VND</span><button id="swap-currency" type="button" aria-label="Swap conversion direction">⇅ Swap</button></div>
+          <div class="currency-field result-field"><label for="vnd-amount">Vietnamese Dong <b>VND</b></label><div><span>₫</span><input id="vnd-amount" type="number" min="0" step="any" value="280610" inputmode="decimal"></div></div>
+          <p class="fine-print">Indicative mid-market rate, not the rate your bank, card or cash exchange counter guarantees. Refreshes when online; last known rate is retained on this device.</p>
+          <button class="refresh-rate" id="refresh-rate" type="button">↻ Refresh exchange rate</button>
+        </div>
+        <div class="quick-convert">
+          <div class="mini-heading"><strong>Quick mental reference</strong><span>Approximate INR values</span></div>
+          <div class="quick-grid" id="quick-rates"></div>
+          <p class="fine-print">Shortcut: divide VND by the current INR→VND rate. Don’t assume the “remove 3 zeros and divide by 3” trick is exact.</p>
+        </div>
+        <div class="expense-card">
+          <div class="mini-heading"><div><strong>Group expense tracker</strong><span>Track shared spends and split across 5 travellers</span></div><span class="local-chip">This device</span></div>
+          <div class="expense-inputs">
+            <label>Description<input id="expense-desc" type="text" maxlength="60" placeholder="e.g. Airport taxi"></label>
+            <div class="expense-row">
+              <label>Amount<input id="expense-amount" type="number" min="0" step="any" placeholder="e.g. 350000" inputmode="decimal"></label>
+              <label>Currency<select id="expense-currency"><option value="VND">VND ₫</option><option value="INR">INR ₹</option></select></label>
+            </div>
+            <div class="expense-row">
+              <label>Paid by<input id="expense-paidby" type="text" maxlength="24" placeholder="Name"></label>
+              <label>Split between<select id="expense-split"><option value="5">5 travellers</option><option value="4">4 travellers</option><option value="3">3 travellers</option><option value="2">2 travellers</option><option value="1">1 traveller</option></select></label>
+            </div>
+            <button class="add-expense" id="add-expense" type="button">+ Add expense</button>
+          </div>
+          <div class="expense-summary"><div><span>Total recorded</span><strong id="expense-total">₹0</strong></div><div><span>Per person (all entries)</span><strong id="expense-per-person">₹0</strong></div></div>
+          <div id="expense-list" class="expense-list"></div>
+          <button class="clear-expenses" id="clear-expenses" type="button">Clear all expenses</button>
+          <p class="fine-print">Expenses are saved only in this browser/device and are not shared or synced with the other travellers. Export or share totals separately with your group.</p>
+        </div>
+        <div class="money-tips">
+          <strong>Useful money tips</strong>
+          <ul>
+            <li>When a card terminal asks, choose to pay in <b>VND</b>, not INR, to avoid the merchant’s dynamic currency conversion markup.</li>
+            <li>Check your bank/card foreign transaction fee and ATM withdrawal fee before travelling.</li>
+            <li>Compare the final VND you receive after fees, not just the advertised exchange rate.</li>
+            <li>Keep some cash for small shops, markets and local transport; carry a backup card separately.</li>
+            <li>Save a screenshot of the latest rate so you can estimate prices when you are offline.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="view" id="checklist">
+        <div class="section-heading"><div><span class="kicker">BEFORE YOU GO</span><h2>Trip checklist</h2></div><span class="subtle">Saved on this device</span></div>
+        <div class="progress-card"><div class="progress-top"><strong id="progress-label">0 of 0 completed</strong><span id="progress-percent">0%</span></div><div class="progress-track"><span id="progress-fill"></span></div><p>Tick items as your group gets them done. Progress is stored on this device only; it does not sync to everyone’s phone.</p></div>
+        <div id="task-list"></div>
+      </section>
+    </main>
+    <footer><span>VIETNAM · DECEMBER 2026</span><span>Made for the group ✦</span></footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
